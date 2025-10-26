@@ -12,31 +12,17 @@ Input: s = "catsandog", wordDict = ["cats","dog","sand","and","cat"]
 Output: false
 """
 
-
-"""
-applepenapple_ 
-tfffftfftfffft
-
-["pen", "apple"]
-"""
-
-
 def word_break(s, wordDict):
-    grid = [False] * (len(s)+1)
-    grid[len(s)] = True
+    str_len = len(s)
+    flags = [False] * str_len
 
-    # Traverse backwards in the string
-    for i in range(len(s)-1, -1, -1):
-        # Check with each word if s[i:] starts with it. If yes, assign it the value of grid at the end of the word in s
-        for word in wordDict:
-            if len(word) <= len(s)-i:
-                if word == s[i:(i+len(word))]:
-                    grid[i] = grid[i+len(word)]
-                    if grid[i]:
-                        break
+    for i in range(0, str_len):
+        if i == 0 or flags[i - 1] is True:
+            for word in wordDict:
+                if len(word) <= str_len - i and word == s[i: i + len(word)]:
+                    flags[i - 1 + len(word)] = True
 
-    print(grid)
-    return grid[0]
+    return flags[str_len - 1]
 
 
 if __name__ == "__main__":

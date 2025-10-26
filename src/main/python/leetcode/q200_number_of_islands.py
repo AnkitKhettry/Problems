@@ -1,30 +1,28 @@
 class Solution(object):
 
     def numIslands(self, grid):
-        """
-        :type grid: List[List[str]]
-        :rtype: int
-        """
+        from collections import deque
+        num_islands = 0
+        directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
 
         num_rows = len(grid)
         num_cols = len(grid[0])
 
-        directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
-
-        from collections import deque
-        num_islands = 0
-
         for i in range(num_rows):
             for j in range(num_cols):
+
                 if grid[i][j] == '1':
-                    num_islands+=1
-                    queue = deque([(i, j)])
-                    while queue:
-                        x , y = queue.popleft()
-                        if (0 <= x < num_rows) and (0 <= y < num_cols) and grid[x][y] == '1':
-                            grid[x][y] = '0'    # Marking as visited
-                            for dx, dy in directions:
-                                queue.append((x+dx, y+dy))
+                    num_islands += 1
+                    dq = deque()    # Breadth first search
+                    dq.append((i, j))
+                    grid[i][j] = 0  # Marking as visited
+
+                    while dq:
+                        x, y = dq.popleft()
+                        for (dx, dy) in directions:
+                            if x+dx >= 0 and y+dy >= 0 and x+dx < len(grid) and y+dy < len(grid[x]) and grid[x+dx][y+dy]=='1':
+                                 dq.append((x+dx, y+dy))
+                                 grid[x+dx][y+dy] = 0 #Marking as visited
 
         return num_islands
 

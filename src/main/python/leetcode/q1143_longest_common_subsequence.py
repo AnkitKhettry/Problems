@@ -32,21 +32,21 @@ c   0 1 2 2
 """
 
 
-def lcs(text1, text2):
-    lcs_grid = [[0] * (len(text2)+1) for i in range(len(text1)+1)]
-
+def longestCommonSubsequence(text1, text2):
+    lcs = [[0] * (len(text2)+1) for i in range(len(text1)+1)]
     for i in range(1, len(text1)+1):
         for j in range(1, len(text2)+1):
             if text1[i-1] == text2[j-1]:
-                lcs_grid[i][j] = lcs_grid[i-1][j-1]+1
+                lcs[i][j] = lcs[i-1][j-1]+1
             else:
-                lcs_grid[i][j] = max(lcs_grid[i - 1][j], lcs_grid[i][j-1])
+                lcs[i][j] = max(lcs[i - 1][j], lcs[i][j-1])
 
-    return lcs_grid[len(text1)][len(text2)]
+    return lcs[len(text1)][len(text2)]
 
 
 if __name__ == "__main__":
-    assert lcs("abcde", "ace") == 3
-    assert lcs("dabc", "ace") == 2
+    assert longestCommonSubsequence("abcde", "ace") == 3
+    assert longestCommonSubsequence("dabc", "ace") == 2
+    assert longestCommonSubsequence("abcba", "abcbcba") == 5
 
 

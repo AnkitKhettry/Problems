@@ -21,41 +21,40 @@ Output
 
 import heapq
 
+import heapq
+
 
 class MedianFinder(object):
 
     def __init__(self):
-        self.max_heap = [float("inf")]
-        heapq.heapify(self.max_heap)
-        self.min_heap = [float("inf")]
-        heapq.heapify(self.min_heap)
+        self.minHeap = [float("inf")]
+        self.maxHeap = [float("inf")]
 
     def addNum(self, num):
         """
         :type num: int
         :rtype: None
         """
-        if num > self.min_heap[0]:
-            heapq.heappush(self.min_heap, num)
+
+        if num >= -self.maxHeap[0]:
+            heapq.heappush(self.minHeap, num)
         else:
-            heapq.heappush(self.max_heap, -num)
+            heapq.heappush(self.maxHeap, -num)
 
-        if len(self.min_heap) > len(self.max_heap):
-            num = heapq.heappop(self.min_heap)
-            heapq.heappush(self.max_heap, -num)
+        if len(self.minHeap) > len(self.maxHeap) + 1:
+            heapq.heappush(self.maxHeap, -heapq.heappop(self.minHeap))
 
-        if len(self.max_heap) > (len(self.min_heap) + 1):
-            num = -heapq.heappop(self.max_heap)
-            heapq.heappush(self.min_heap, num)
+        if len(self.maxHeap) > len(self.minHeap):
+            heapq.heappush(self.minHeap, -heapq.heappop(self.maxHeap))
 
     def findMedian(self):
         """
         :rtype: float
         """
-        if len(self.max_heap) == (len(self.min_heap) + 1):
-            return -self.max_heap[0]
+        if (len(self.maxHeap) + len(self.minHeap)) % 2 == 0:
+            return (-self.maxHeap[0] + self.minHeap[0]) / 2
         else:
-            return (float(-self.max_heap[0] + self.min_heap[0])) / 2
+            return self.minHeap[0]
 
 
 if __name__ == "__main__":

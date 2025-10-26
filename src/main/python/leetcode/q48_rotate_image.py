@@ -11,7 +11,7 @@ class Solution(object):
             matrix[i], matrix[dim - i - 1] = matrix[dim - i - 1], matrix[i]
 
         for i in range(dim):
-            for j in range(i, dim):
+            for j in range(i+1, dim):
                 matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
 
 
